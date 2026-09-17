@@ -156,7 +156,7 @@ class GameManager {
         this.renderPrimaryCta();
         this.renderDailyBanner();
         if (window.i18nManager) {
-            window.i18nManager.translateDocument();
+            window.i18nManager.updateDOM();
         }
     }
 
