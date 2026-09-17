@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ETHONE: BREACH // Diagnostic réseau &amp; incursion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="no-scanlines">
+    <div id="app-container">
+        <!-- Top Main Header & Live Operator HUD -->
+        <header class="main-header">
+            <div class="brand-wrapper">
+                <span class="brand-logo">ETHONE<span class="brand-accent">:</span>BREACH</span>
+                <span class="brand-sub" data-i18n="common.appSubtitle">TACTICAL HUD</span>
+            </div>
+
+            <div class="operator-hud-bar">
+                <div class="hud-stat-pill" data-i18n-title="header.levelLabel">
+                    <span class="label" data-i18n="header.levelLabel">NIV</span>
+                    <span class="val hud-level-val">1</span>
+                    <div class="xp-mini-container" data-i18n-title="stats.xpLabel">
+                        <div class="xp-mini-fill" id="hud-xp-fill"></div>
+                    </div>
+                </div>
+                <div class="hud-stat-pill" data-i18n-title="header.creditsLabel">
+                    <span class="label" data-i18n="header.creditsLabel">CR</span>
+                    <span class="val hud-credits-val">500</span>
+                </div>
+                <div class="hud-stat-pill" data-i18n-title="header.rankLabel">
+                    <span class="label" data-i18n="header.rankLabel">RANG</span>
+                    <span class="val hud-rating-val">INITIATE</span>
+                </div>
+                <div class="hud-stat-pill" data-i18n-title="header.titleLabel">
+                    <span class="label" data-i18n="header.titleLabel">TITRE</span>
+                    <span class="val hud-title-val" style="color: var(--ethone-violet-light);">OPERATOR</span>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button class="icon-btn btn-lang" id="btn-toggle-lang" data-i18n-title="header.langTitle" data-i18n-aria="header.langTitle" title="Changer la langue (FR / EN)">FR</button>
+                <button class="icon-btn" id="btn-toggle-sfx" data-i18n-title="header.sfxTitle" title="Bruitages tactiles">SFX</button>
+                <button class="icon-btn" id="btn-toggle-music" data-i18n-title="header.musicTitle" title="Nappe sonore ambient">AMB</button>
+                <button class="icon-btn" id="btn-toggle-scanlines" data-i18n-title="header.crtTitle" title="Filtre CRT">CRT</button>
+                <button class="icon-btn" id="btn-open-help" data-i18n-title="header.helpTitle" title="Manuel des Opérations">?</button>
+            </div>
+        </header>
+
+        <!-- Dynamic Screen Viewport -->
+        <main id="screen-viewport">
+
+            <!-- 1. MAIN MENU SCREEN -->
+            <section id="screen-menu" class="screen active" aria-label="Menu Principal" data-i18n-aria="aria.screenMenu">
+                <div class="main-menu-layout">
+                    <div class="title-hero">
+                        <h1 class="hero-title">ETHONE<span class="brand-accent">:</span>BREACH</h1>
+                        <p class="hero-subtitle" data-i18n="common.appSubtitle">CYBERNETIC INTRUSION PROTOCOL</p>
+                        <div class="hero-badge" data-i18n="menu.heroBadge">ENVIRONNEMENT DE SIMULATION SÉCURISÉ</div>
+                    </div>
+
+                    <!-- Primary Call-to-Action Card Slot (Visual Hierarchy) -->
+                    <div id="menu-primary-cta-slot" style="width: 100%; display: flex; justify-content: center;"></div>
+
+                    <!-- Daily Breach Banner Slot -->
+                    <div id="menu-daily-banner-slot" style="width: 100%; display: flex; justify-content: center;"></div>
+
+                    <!-- Secondary Hub Grid (2x3 Structured Grid) -->
+                    <div class="menu-secondary-grid">
+                        <button class="menu-hub-card" onclick="window.gameManager.showScreen('screen-missions')">
+                            <div class="hub-card-icon">⬡</div>
+                            <div class="hub-card-body">
+                                <span class="hub-card-title" data-i18n="menu.btnCampaign">Toutes les opérations</span>
+                                <span class="hub-card-sub" data-i18n="menu.btnCampaignSub">20 secteurs cartographiés</span>
+                            </div>
+                        </button>
+                        <button class="menu-hub-card hub-endless" onclick="window.gameManager.showScreen('screen-endless')">
+                            <div class="hub-card-icon">∞</div>
+                            <div class="hub-card-body">
+                                <span class="hub-card-title" data-i18n="menu.btnEndless">Exploration résiduelle</span>
+                                <span class="hub-card-sub" data-i18n="menu.btnEndlessSub">Séquence infinie de relais</span>
+                            </div>
+                        </button>
+                        <button class="menu-hub-card" onclick="window.gameManager.showScreen('screen-shop')">
+                            <div class="hub-card-icon">⚙</div>
+                            <div class="hub-card-body">
+                                <span class="hub-card-title" data-i18n="menu.btnShop">Matériel & Réserve</span>
+                                <span class="hub-card-sub" data-i18n="menu.btnShopSub">Arsenal, thèmes, profils</span>
+                            </div>
+                        </button>
+                        <button class="menu-hub-card" onclick="window.gameManager.showScreen('screen-stats')">
+                            <div class="hub-card-icon">◈</div>
+                            <div class="hub-card-body">
+                                <span class="hub-card-title" data-i18n="menu.btnStats">Dossier opérateur</span>
+                                <span class="hub-card-sub" data-i18n="menu.btnStatsSub">Télémétrie & archives</span>
+                            </div>
+                        </button>
+                        <button class="menu-hub-card" onclick="window.gameManager.showScreen('screen-achievements')">
+                            <div class="hub-card-icon">★</div>
+                            <div class="hub-card-body">
+                                <span class="hub-card-title" data-i18n="menu.btnAchievements">Registre de service</span>
+                                <span class="hub-card-sub" data-i18n="menu.btnAchievementsSub">Mentions & distinctions</span>
+                            </div>
+                        </button>
+                        <button class="menu-hub-card hub-help" onclick="document.getElementById('modal-help').classList.add('open')">
+                            <div class="hub-card-icon">?</div>
+                            <div class="hub-card-body">
+                                <span class="hub-card-title" data-i18n="menu.btnHelp">Notice technique</span>
+                                <span class="hub-card-sub" data-i18n="menu.btnHelpSub">Protocoles & critères S+</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. MISSIONS SELECTION SCREEN -->
+            <section id="screen-missions" class="screen" aria-label="Sélection des Missions" data-i18n-aria="aria.screenMissions">
+                <div class="missions-view-layout">
+                    <div class="view-header">
+                        <h2 class="view-title" data-i18n="missions.viewTitle">RÉSEAUX CIBLES</h2>
+                        <div class="tier-tabs">
+                            <button class="tier-tab tab-daily" data-tier="0" data-i18n="missions.tabDaily" onclick="window.gameManager.renderMissionsList(0)">★ DÉFI QUOTIDIEN</button>
+                            <button class="tier-tab active" data-tier="1" data-i18n="missions.tabTier1" onclick="window.gameManager.renderMissionsList(1)">TIER 1 (M01-M05)</button>
+                            <button class="tier-tab" data-tier="2" data-i18n="missions.tabTier2" onclick="window.gameManager.renderMissionsList(2)">TIER 2 (M06-M10)</button>
+                            <button class="tier-tab" data-tier="3" data-i18n="missions.tabTier3" onclick="window.gameManager.renderMissionsList(3)">TIER 3 (M11-M15)</button>
+                            <button class="tier-tab" data-tier="4" data-i18n="missions.tabTier4" onclick="window.gameManager.renderMissionsList(4)">TIER 4 (M16-M20)</button>
+                        </div>
+                    </div>
+
+                    <div class="missions-grid" id="missions-grid">
+                        <!-- Injected via JavaScript -->
+                    </div>
+
+                    <div class="missions-footer-actions">
+                        <button class="btn btn-secondary" data-i18n="missions.backToMenu" onclick="window.gameManager.showScreen('screen-menu')">
+                            ◀ RETOUR AU MENU
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. MISSION BRIEFING SCREEN -->
+            <section id="screen-briefing" class="screen" aria-label="Briefing de Mission" data-i18n-aria="aria.screenBriefing">
+                <div class="briefing-layout">
+                    <div id="briefing-content">
+                        <!-- Injected via JavaScript -->
+                    </div>
+                    <div class="briefing-actions">
+                        <button class="btn btn-secondary" data-i18n="briefing.actionBack" onclick="window.gameManager.showScreen('screen-missions')">
+                            ◀ RETOUR
+                        </button>
+                        <button class="btn btn-action" data-i18n="briefing.actionLaunch" onclick="window.gameManager.startMission()">
+                            LANCER L'INTRUSION ➔
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. LIVE INFILTRATION HACKING SCREEN -->
+            <section id="screen-hacking" class="screen" aria-label="Infiltration en cours" data-i18n-aria="aria.screenHacking">
+                <div class="hacking-hud-layout">
+                    <div class="infiltration-top-bar">
+                        <div class="hud-metric-box">
+                            <span class="metric-label" data-i18n="hud.timer">CHRONO</span>
+                            <span class="metric-val" id="hud-mission-timer">00:00</span>
+                        </div>
+                        <div class="hud-metric-box">
+                            <span class="metric-label" id="hud-stage-label" data-i18n="hud.stageLabel">PROGRESSION</span>
+                            <span class="metric-val" id="hud-stage-counter">-- / --</span>
+                        </div>
+                        <div class="hud-metric-box">
+                            <span class="metric-label" id="hud-trace-box-label">DÉTECTION TRACE (<span id="hud-trace-val">0%</span>)</span>
+                            <div class="trace-bar-wrapper">
+                                <div class="trace-bar-fill" id="hud-trace-fill"></div>
+                            </div>
+                        </div>
+                        <div class="hud-metric-box">
+                            <span class="metric-label" data-i18n="hud.score">SCORE</span>
+                            <span class="metric-val" id="hud-mission-score">0</span>
+                        </div>
+                        <div class="hud-metric-box">
+                            <span class="metric-label" data-i18n="hud.combo">COMBO</span>
+                            <span class="metric-val text-neon-green" id="hud-combo-multiplier">x1</span>
+                        </div>
+                    </div>
+
+                    <!-- Tactical Pipeline Bar & Active Operational Objective -->
+                    <div class="tactical-pipeline-bar" id="hud-tactical-pipeline-bar">
+                        <div class="pipeline-steps-container" id="hud-pipeline-steps"></div>
+                        <div class="pipeline-objective-box">
+                            <span class="pipeline-sub-label" data-i18n="hud.objectiveTitle">OBJECTIF OPÉRATIONNEL :</span>
+                            <span class="pipeline-objective-val" id="hud-stage-objective" data-i18n="hud.initializing">Initialisation...</span>
+                        </div>
+                    </div>
+
+                    <!-- Extraction Sequence Overlay -->
+                    <div id="extraction-overlay" class="extraction-overlay">
+                        <div class="extraction-box">
+                            <div class="extraction-scanner-line"></div>
+                            <span class="extraction-badge" data-i18n="hud.extractionOverlayBadge">LIAISON ROMPUE // PROTOCOLE FANTÔME</span>
+                            <h2 class="extraction-title" data-i18n="hud.extractionOverlayTitle">EXTRACTION RÉUSSIE</h2>
+                            <p class="extraction-sub" id="extraction-sub-text" data-i18n="hud.extractionOverlaySub">Purge des journaux de connexion • Découplage furtif sécurisé...</p>
+                        </div>
+                    </div>
+
+                    <!-- Mini-game Host Viewport -->
+                    <div id="minigame-viewport">
+                        <!-- Active Mini-game renders here -->
+                    </div>
+
+                    <!-- Active Exploit Bar & In-Game Actions -->
+                    <div class="ingame-bottom-bar">
+                        <div class="exploit-hotbar" id="ingame-inventory-bar">
+                            <!-- Injected via JavaScript -->
+                        </div>
+                        <button class="btn btn-danger" data-i18n="hud.abortBtn" onclick="window.gameManager.abortMission()">
+                            ABANDONNER
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. DEBRIEFING / REWARDS SCREEN -->
+            <section id="screen-debrief" class="screen" aria-label="Rapport d'Infiltration" data-i18n-aria="aria.screenDebrief">
+                <div class="debrief-layout">
+                    <div id="debrief-content">
+                        <!-- Injected via JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. BLACK MARKET SHOP SCREEN -->
+            <section id="screen-shop" class="screen" aria-label="Marché Noir" data-i18n-aria="aria.screenShop">
+                <div class="shop-layout">
+                    <div class="view-header">
+                        <h2 class="view-title" data-i18n="shop.viewTitle">MARCHÉ NOIR // ARSENAL & SKINS</h2>
+                        <div class="hud-stat-pill">
+                            <span class="label" data-i18n="common.cr">CRÉDITS :</span>
+                            <span class="val" id="shop-credits-val">0</span>
+                        </div>
+                    </div>
+
+                    <div class="shop-tabs">
+                        <button class="shop-tab-btn active" data-tab="arsenal" data-i18n="shop.tabArsenal" onclick="window.shopManager.setTab('arsenal')">ARSENAL TACTIQUE</button>
+                        <button class="shop-tab-btn" data-tab="themes" data-i18n="shop.tabThemes" onclick="window.shopManager.setTab('themes')">THÈMES VISUELS</button>
+                        <button class="shop-tab-btn" data-tab="titles" data-i18n="shop.tabTitles" onclick="window.shopManager.setTab('titles')">TITRES D'OPÉRATEUR</button>
+                    </div>
+
+                    <div class="shop-grid" id="shop-grid">
+                        <!-- Injected via JavaScript -->
+                    </div>
+
+                    <div>
+                        <button class="btn btn-secondary" data-i18n="missions.backToMenu" onclick="window.gameManager.showScreen('screen-menu')">
+                            ◀ RETOUR AU MENU
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. OPERATOR DOSSIER & STATS SCREEN -->
+            <section id="screen-stats" class="screen" aria-label="Dossier Opérateur" data-i18n-aria="aria.screenStats">
+                <div class="stats-layout">
+                    <div class="view-header">
+                        <h2 class="view-title" data-i18n="stats.viewTitle">DOSSIER OPÉRATEUR</h2>
+                    </div>
+
+                    <div class="stats-card-group">
+                        <div class="stats-panel">
+                            <h3 style="font-family: var(--font-mono); font-size: 0.95rem; margin-bottom: 12px; color: var(--text-highlight);" data-i18n="stats.profileSection">PROFIL ACTIF</h3>
+                            <div class="stat-row"><span data-i18n="stats.handleLabel">IDENTIFIANT :</span> <strong id="stat-profile-handle">---</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.titleLabel">TITRE ACTIF :</span> <strong id="stat-profile-title" style="color: var(--ethone-violet-light);">OPERATOR</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.rankLabel">RANG :</span> <strong id="stat-profile-rating" style="color: var(--text-highlight);">---</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.levelLabel">NIVEAU :</span> <strong id="stat-profile-level">1</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.xpLabel">EXPÉRIENCE :</span> <strong id="stat-profile-xp">0</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.creditsLabel">CRÉDITS :</span> <strong id="stat-profile-credits" style="color: var(--status-success);">0 CR</strong></div>
+                        </div>
+
+                        <div class="stats-panel">
+                            <h3 style="font-family: var(--font-mono); font-size: 0.95rem; margin-bottom: 12px; color: var(--text-highlight);" data-i18n="stats.perfSection">PERFORMANCES & RECORDS</h3>
+                            <div class="stat-row"><span data-i18n="stats.completedMissions">MISSIONS CAMPAGNE :</span> <strong id="stat-completed-count">0 / 20</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.sPlusCount">RANGS S+ (PERFECTION) :</span> <strong id="stat-s-plus-ranks" style="color: #00f0ff;">0</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.sCount">RANGS S :</span> <strong id="stat-s-ranks" style="color: var(--status-warning);">0</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.perfectMissions">MISSIONS 100% PRÉCISION :</span> <strong id="stat-perfect-count" style="color: var(--status-success);">0</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.endlessDepth">RECORD PROFONDEUR ENDLESS :</span> <strong id="stat-endless-depth" style="color: #a855f7;">0</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.scoreAttackRecord">RECORD SCORE ATTACK :</span> <strong id="stat-score-attack-record" style="color: #ffb703;">0 PTS</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.dailyStreak">SÉRIE ACTIVE DAILY :</span> <strong id="stat-daily-streak" style="color: var(--ethone-violet-light);">0 JOURS</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.highScore">MEILLEUR SCORE CAMPAGNE :</span> <strong id="stat-high-score">0 PTS</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.maxCombo">MAX COMBO :</span> <strong id="stat-high-combo" style="color: var(--status-success);">x1</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.miniGamesSolved">MINI-JEUX RÉSOLUS :</span> <strong id="stat-minigames-solved">0</strong></div>
+                            <div class="stat-row"><span data-i18n="stats.exploitsUsed">EXPLOITS UTILISÉS :</span> <strong id="stat-exploits-used">0</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Classified Intel Archives Dossier -->
+                    <div class="stats-panel full-width-panel" style="margin-top: 14px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <h3 style="font-family: var(--font-mono); font-size: 0.95rem; color: var(--text-highlight); margin: 0;">
+                                <span data-i18n="stats.intelTitle">ARCHIVES D'INTEL DÉCRYPTÉES</span> (<span id="stat-intel-unlocked-counter">0 / 20</span>)
+                            </h3>
+                            <span style="font-size: 0.75rem; color: var(--ethone-violet-light); font-family: var(--font-mono);" data-i18n="stats.intelDossierTag">DOSSIER ETHONE</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;" data-i18n="stats.intelDesc">
+                            Chaque opération réussie intercepte une archive confidentielle révélant la genèse et les secrets d'ETHONE. Cliquez sur un dossier pour le lire.
+                        </p>
+                        <div class="intel-archive-grid" id="stat-intel-logs-container">
+                            <!-- Injected via JavaScript -->
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="btn btn-danger" id="btn-reset-data" data-i18n="stats.btnReset">
+                            RÉINITIALISER LA PROGRESSION
+                        </button>
+                    </div>
+
+                    <div>
+                        <button class="btn btn-secondary" data-i18n="missions.backToMenu" onclick="window.gameManager.showScreen('screen-menu')">
+                            ◀ RETOUR AU MENU
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. ACHIEVEMENTS SCREEN -->
+            <section id="screen-achievements" class="screen" aria-label="Succès et Hauts-Faits" data-i18n-aria="aria.screenAchievements">
+                <div class="achievements-layout">
+                    <div class="view-header">
+                        <h2 class="view-title" data-i18n="achievements.viewTitle">REGISTRE DES SUCCÈS</h2>
+                    </div>
+
+                    <div class="achievements-grid" id="achievements-grid">
+                        <!-- Injected via JavaScript -->
+                    </div>
+
+                    <div>
+                        <button class="btn btn-secondary" data-i18n="missions.backToMenu" onclick="window.gameManager.showScreen('screen-menu')">
+                            ◀ RETOUR AU MENU
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. ENDLESS BREACH SCREEN -->
+            <section id="screen-endless" class="screen" aria-label="Endless Breach Mode" data-i18n-aria="aria.screenEndless">
+                <div class="endless-layout">
+                    <div class="view-header">
+                        <h2 class="view-title" data-i18n="endless.viewTitle">ENDLESS BREACH // SURVIE CYBERNÉTIQUE</h2>
+                        <span class="view-tag" data-i18n="endless.tag">SUB-RÉSEAU ABYSSAL</span>
+                    </div>
+
+                    <div class="endless-dashboard">
+                        <div class="endless-hero-card">
+                            <div class="endless-badge" data-i18n="endless.badge">SIMULATION RÉCURSIVE SANS FIN</div>
+                            <h3 class="endless-headline" data-i18n="endless.headline">PLONGEZ DANS LES PROFONDEURS D'ETHONE</h3>
+                            <p class="endless-desc" data-i18n="endless.desc">
+                                Enchaînez les protocoles de sécurité générés procéduralement sans répit.
+                                Chaque strate franchie recharge votre chrono de <strong>+15s</strong> et augmente votre multiplicateur de score de <strong>+0.25x</strong>.
+                                Plus vous descendez profondément, plus les protocoles deviennent complexes et les récompenses colossales.
+                            </p>
+                            
+                            <div class="endless-records-grid">
+                                <div class="endless-stat-box">
+                                    <span class="lbl" data-i18n="endless.recordDepth">RECORD PROFONDEUR</span>
+                                    <span class="val" id="endless-record-depth">0</span>
+                                </div>
+                                <div class="endless-stat-box">
+                                    <span class="lbl" data-i18n="endless.recordScore">MEILLEUR SCORE</span>
+                                    <span class="val" id="endless-record-score">0 PTS</span>
+                                </div>
+                                <div class="endless-stat-box">
+                                    <span class="lbl" data-i18n="endless.currentMultiplier">BONUS MULTIPLICATEUR</span>
+                                    <span class="val text-neon-green" id="endless-depth-multiplier">x1.00</span>
+                                </div>
+                            </div>
+
+                            <div class="endless-cta-actions">
+                                <button class="btn btn-secondary" data-i18n="missions.backToMenu" onclick="window.gameManager.showScreen('screen-menu')">
+                                    ◀ RETOUR AU MENU
+                                </button>
+                                <button class="btn btn-action btn-pulse" data-i18n="endless.btnLaunch" onclick="window.gameManager.startEndlessBreach()">
+                                    INITIALISER LA PLONGÉE ➔
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Operational Manual Modal -->
+        <div class="modal-backdrop" id="modal-help" role="dialog" aria-modal="true" aria-labelledby="help-title" data-i18n-aria="aria.modalHelp">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3 id="help-title" style="font-family: var(--font-mono); font-size: 1rem; color: var(--text-highlight);" data-i18n="manual.title">MANUEL TACTIQUE // ETHONE: BREACH</h3>
+                    <button class="icon-btn" id="modal-help-close" data-i18n="manual.closeBtn" aria-label="Fermer le manuel">✕ FERMER</button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-section">
+                        <h4 data-i18n="manual.s1Title">1. CONNEXION & OSCILLOSCOPE (HANDSHAKE)</h4>
+                        <p data-i18n="manual.s1Body">Ajustez la fréquence à l'aide du curseur ou des pas numériques jusqu'à synchroniser l'onde (100% LOCK). Cliquez ensuite uniquement sur les ports ayant un Checksum PAIR pour valider la porteuse.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4 data-i18n="manual.s2Title">2. CONTOURNEMENT DE PARE-FEU (FIREWALL)</h4>
+                        <p data-i18n="manual.s2Body">Tracez une route depuis l'entrée jusqu'au serveur cible en évitant les cases piégées. Récupérez les caches de données au passage pour bonifier votre score.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4 data-i18n="manual.s3Title">3. RECONSTITUTION DE CLÉ (CRYPTO)</h4>
+                        <p data-i18n="manual.s3Body">Assemblez la chaîne de caractères conforme à la consigne affichée. Vous pouvez retirer un bloc en cliquant directement dessus.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4 data-i18n="manual.s4Title">4. SÉQUENCES LOGIQUES (SEQUENCE)</h4>
+                        <p data-i18n="manual.s4Body">Identifiez le motif numérique ou binaire de la série et sélectionnez la valeur manquante (touches 1 à 4 ou clic).</p>
+                    </div>
+                    <div class="help-section">
+                        <h4 data-i18n="manual.s5Title">5. ROUTAGE DE NŒUDS RÉSEAU (NODES)</h4>
+                        <p data-i18n="manual.s5Body">Pivotez les connecteurs par quarts de tour pour assurer une continuité complète entre l'entrée et la sortie.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4 data-i18n="manual.s6Title">6. EXTRACTION DE DONNÉES (EXTRACTION)</h4>
+                        <p data-i18n="manual.s6Body">Appuyez sur la barre d'espace ou le bouton lorsque le curseur mobile traverse le secteur vert du tampon.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4 data-i18n="manual.s7Title">SYSTÈME DE RANGS & EXCELLENCE (RANG S+)</h4>
+                        <p data-i18n="manual.s7Body">Le Rang S+ exige quatre critères simultanés : valider l'objectif secondaire, boucler l'incursion sous l'objectif chrono, maintenir la détection sous 20% et atteindre 95% de précision.</p>
+                    </div>
+                    <div class="help-section">
+                        <h4 data-i18n="manual.s8Title">ENDLESS BREACH & MODES ALTERNATIFS</h4>
+                        <p data-i18n="manual.s8Body">Le mode Score Attack retire les outils d'assistance pour tester votre maîtrise brute. L'exploration résiduelle (Endless) propose un enchaînement procédural illimité.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Classified Intel Dossier Reader Modal -->
+        <div class="modal-backdrop" id="modal-intel" role="dialog" aria-modal="true" aria-labelledby="intel-modal-title" data-i18n-aria="aria.modalIntel">
+            <div class="modal-box modal-intel-box">
+                <div class="modal-header">
+                    <h3 id="intel-modal-title" style="font-family: var(--font-mono); font-size: 1rem; color: var(--text-highlight);" data-i18n="intelModal.title">Archive de télémétrie</h3>
+                    <button class="icon-btn" id="modal-intel-close" data-i18n="intelModal.close" aria-label="Fermer l'archive">✕ FERMER</button>
+                </div>
+                <div class="modal-body">
+                    <div class="intel-modal-meta">
+                        <span class="intel-badge-classification" id="intel-modal-class">CLASSIFICATION : TOP SECRET</span>
+                        <span class="intel-badge-id" id="intel-modal-id">DOSSIER #01</span>
+                    </div>
+                    <h4 class="intel-modal-heading" id="intel-modal-heading">NOTE INTERNE // DIRECTION DES RÉSEAUX</h4>
+                    <div class="intel-modal-body-text" id="intel-modal-text">
+                        <!-- Injected via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification Container -->
+        <div id="achievement-toast-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/i18n/i18n.js"></script>
+    <script src="js/i18n/fr.js"></script>
+    <script src="js/i18n/en.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/missions.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/minigames/handshake.js"></script>
+    <script src="js/minigames/firewall.js"></script>
+    <script src="js/minigames/crypto.js"></script>
+    <script src="js/minigames/sequence.js"></script>
+    <script src="js/minigames/nodes.js"></script>
+    <script src="js/minigames/extraction.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
