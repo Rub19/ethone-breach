@@ -22,6 +22,12 @@
 
 <br/>
 
+<div align="center">
+  <img src="docs/readme/terminal.jpg" alt="Terminal d’accueil d’ETHONE: BREACH" width="860" />
+</div>
+
+<br/>
+
 ## Présentation
 
 Dans **ETHONE: BREACH**, vous incarnez un opérateur d'élite chargé d'infiltrer les infrastructures de grandes corporations fictives (*Aegis Dynamics*, *ChronoSys*, *NeuraLink Grid*, *CipherCore*) jusqu'au **Noyau ETHONE**. Le jeu fonctionne directement dans n'importe quel navigateur moderne sur PC ou mobile, sans backend ni dépendance externe.
@@ -98,6 +104,16 @@ ethone-breach/
     ├── minigames/              # handshake, firewall, crypto, sequence, nodes, extraction
     └── game.js                 # Boucle principale, états & calcul des rangs
 ```
+
+## Déroulement d’une mission
+
+```mermaid
+flowchart LR
+    A[Accès] --> B[Pivot] --> C[Exfiltration] --> R[Rang S+ à C<br/>XP et crédits]
+    R --> M[Marché noir] --> A
+```
+
+<br/>
 
 <!-- ░░ FOOTER ░░ -->
 <div align="center">
